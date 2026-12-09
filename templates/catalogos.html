@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block c %}<h1>Categorías y puntos de entrega</h1>
+<div class="card"><h2>Categorías</h2><table>{% for c in cats %}<tr><td>{{c.nombre}}</td><td><span class="tag">{{ 'activa' if c.activa else 'inactiva' }}</span></td><td>
+<form class="i" method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="tipo" value="toggle_categoria"><input type="hidden" name="id" value="{{c.id_categoria}}"><button class="s">{{ 'Desactivar' if c.activa else 'Activar' }}</button></form></td></tr>{% endfor %}</table>
+<form class="row" method="post" style="margin-top:10px"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="tipo" value="categoria"><input name="nombre" placeholder="Nueva categoría" required><button>Agregar</button></form></div>
+<div class="card"><h2>Puntos de entrega</h2><table>{% for p in puntos %}<tr><td>{{p.nombre}}</td><td>{{p.referencia}}</td><td>{{p.horario}}</td><td><span class="tag">{{ 'activo' if p.activo else 'inactivo' }}</span></td><td>
+<form class="i" method="post"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="tipo" value="toggle_punto"><input type="hidden" name="id" value="{{p.id_punto}}"><button class="s">{{ 'Desactivar' if p.activo else 'Activar' }}</button></form></td></tr>{% endfor %}</table>
+<form class="row" method="post" style="margin-top:10px"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="tipo" value="punto"><input name="nombre" placeholder="Nombre" required><input name="referencia" placeholder="Referencia"><input name="horario" placeholder="Horario"><button>Agregar</button></form></div>
+{% endblock %}

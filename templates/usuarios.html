@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block c %}<h1>Usuarios</h1>
+<form class="row card"><input name="q" value="{{t}}" placeholder="Buscar por nombre o correo"><button>Buscar</button></form>
+<div class="card"><table><tr><th>Nombre</th><th>Correo</th><th>Registro</th><th>Estado</th><th></th></tr>
+{% for u in users %}<tr><td>{{u.nombre}}</td><td>{{u.correo}}</td><td>{{u.fecha_registro.date()}}</td><td><span class="tag">{{u.estado}}</span></td><td>
+<form class="i" method="post" action="/admin/usuarios/{{u.id_usuario}}/{{ 'reactivar' if u.estado=='bloqueado' else 'bloquear' }}" onsubmit="return confirm('¿Confirmas la acción?')">
+<input type="hidden" name="csrf" value="{{csrf}}"><button class="{{ 's' if u.estado=='bloqueado' else 'd' }}">{{ 'Reactivar' if u.estado=='bloqueado' else 'Bloquear' }}</button></form></td></tr>{% endfor %}</table></div>
+{% endblock %}

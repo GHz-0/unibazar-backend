@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block c %}<h1>Pedidos</h1>
+<form class="row card"><select name="estado"><option value="">Todos los estados</option>{% for e in ['pendiente','aceptado','entregado','devuelto','rechazado'] %}<option {{ 'selected' if f.get('estado')==e }}>{{e}}</option>{% endfor %}</select>
+<select name="tipo"><option value="">Compra y renta</option><option value="compra" {{ 'selected' if f.get('tipo')=='compra' }}>Compra</option><option value="renta" {{ 'selected' if f.get('tipo')=='renta' }}>Renta</option></select>
+<input type="date" name="desde" value="{{f.get('desde','')}}"><input type="date" name="hasta" value="{{f.get('hasta','')}}"><button>Filtrar</button>
+<a class="btn" style="background:var(--card);border:1px solid var(--line)" href="/admin/pedidos.csv?{{ request.query_string.decode() }}">Exportar CSV</a></form>
+<div class="card"><table><tr><th>#</th><th>Fecha</th><th>Estado</th><th>Comprador</th><th>Vendedor</th><th>Punto</th><th>Total</th></tr>
+{% for r in rows %}<tr><td>{{r.id_pedido}}</td><td>{{r.fecha_pedido.date()}}</td><td><span class="tag">{{r.estado}}</span></td><td>{{r.comprador}}</td><td>{{r.vendedor}}</td><td>{{r.punto}}</td><td>${{r.total}}</td></tr>{% else %}<tr><td colspan="7">Sin pedidos</td></tr>{% endfor %}</table></div>
+{% endblock %}

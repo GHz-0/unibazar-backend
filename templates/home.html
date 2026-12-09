@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block c %}<h1>Resumen</h1>
+<div class="grid">{% for k,v in stats.items() %}<div class="card stat"><b>{{v}}</b>{{k}}</div>{% endfor %}</div>
+<div class="card"><h2>Categorías con más publicaciones activas</h2><table>{% for c in cats %}<tr><td>{{c.nombre}}</td><td>{{c.n}}</td></tr>{% endfor %}</table></div>
+{% endblock %}

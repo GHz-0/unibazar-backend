@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block c %}
+<h1>{{ 'Publicaciones reportadas' if vista=='reportadas' else 'Publicaciones en revisión' }}</h1>
+{% for p in pubs %}<div class="card"><div class="pub">{% if p.imagenes %}<img src="{{p.imagenes[0]}}" alt="">{% endif %}
+<div style="flex:1"><b>{{p.titulo}}</b> <span class="tag">{{p.tipoOperacion}}</span> <span class="tag">{{p.estado}}</span><br>
+<span style="color:var(--lo)">{{p.categoria}} · {{p.vendedor}} · ${{p.precio}} · {{p.estadoFisico}} · {{p.stock}} pza</span>
+<p>{{p.descripcion}}</p>{% for r in p.reportes %}<div class="tag" style="color:var(--w)">Reporte: {{r.motivo}}</div> {% endfor %}
+<div class="row" style="margin-top:8px">
+{% if vista!='reportadas' %}<form class="i" method="post" action="/admin/publicaciones/{{p.id}}/aprobar"><input type="hidden" name="csrf" value="{{csrf}}"><button>Aprobar</button></form>
+<form class="i row" method="post" action="/admin/publicaciones/{{p.id}}/rechazar"><input type="hidden" name="csrf" value="{{csrf}}"><input name="motivo" placeholder="Motivo del rechazo" required><button class="s">Rechazar</button></form>{% else %}
+<form class="i" method="post" action="/admin/publicaciones/{{p.id}}/atender"><input type="hidden" name="csrf" value="{{csrf}}"><button class="s">Marcar reportes como atendidos</button></form>{% endif %}
+<form class="i" method="post" action="/admin/publicaciones/{{p.id}}/eliminar" onsubmit="return confirm('¿Eliminar esta publicación?')"><input type="hidden" name="csrf" value="{{csrf}}"><button class="d">Eliminar</button></form>
+</div></div></div></div>{% else %}<div class="card">No hay publicaciones en esta lista.</div>{% endfor %}{% endblock %}
